@@ -7,7 +7,7 @@ class CreateIncidents < ActiveRecord::Migration[8.0]
       t.string :category
       t.text :ai_summary
       t.text :suggested_action
-      t.string :ai_status
+      t.string :ai_status, default: "pending", null: false
 
       t.timestamps
     end

@@ -7,3 +7,5 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+["CNC Mill 01", "Hydraulic Press 02", "Conveyor A", "Welding Robot 04"].each { |n| Machine.find_or_create_by!(name: n) }
