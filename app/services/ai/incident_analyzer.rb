@@ -48,7 +48,9 @@ module Ai
     end
 
     def parse(text)
-      JSON.parse(text.to_s.gsub(/```json|```/, "").strip)
+      data = JSON.parse(text.to_s.gsub(/```json|```/, "").strip)
+      raise Error, "Model did not return a JSON object" unless data.is_a?(Hash)
+      data
     rescue JSON::ParserError
       raise Error, "Model did not return valid JSON"
     end
