@@ -56,7 +56,13 @@ module Ai
     end
 
     def stub
-      { severity: "medium", category: "other",
+      text = @description.downcase
+      severity =
+        if text.match?(/fire|smoke|injur|leak|gas|emergency/) then "critical"
+        elsif text.match?(/stop|jam|overheat|vibrat|alarm/)    then "high"
+        else "medium"
+        end
+      { severity: severity, category: "other",
         ai_summary: "Demo mode: no API key configured.",
         suggested_action: "Set ANTHROPIC_API_KEY to enable real triage." }
     end

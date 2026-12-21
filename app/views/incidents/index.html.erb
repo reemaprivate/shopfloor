@@ -1,8 +1,16 @@
 <%= turbo_stream_from "incidents" %>
-<div class="max-w-2xl mx-auto p-6">
-  <h1 class="text-2xl font-bold mb-4">ShopFloor Incident Log</h1>
+<main class="mx-auto max-w-3xl px-4 py-8">
+  <header class="mb-6">
+    <h1 class="text-2xl font-semibold tracking-tight">Shop floor incidents</h1>
+    <p class="mt-1 text-sm text-slate-600">
+      Report a machine problem. AI sets the severity and suggests a first action.
+    </p>
+  </header>
+
   <%= render "incidents/form", incident: Incident.new %>
-  <div id="incidents" class="mt-6 space-y-3">
+
+  <h2 class="mb-2 mt-8 text-sm font-medium text-slate-600">Recent reports</h2>
+  <div id="incidents" class="divide-y divide-slate-200 border-y border-slate-300 bg-white">
     <%= render @incidents %>
   </div>
-</div>
+</main>

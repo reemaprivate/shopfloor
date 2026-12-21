@@ -1,19 +1,26 @@
-<div id="<%= dom_id(incident) %>" class="rounded-lg border bg-white p-4">
-  <div class="flex items-center justify-between">
-    <strong><%= incident.machine.name %></strong>
-    <% if incident.done? %>
-      <span class="rounded px-2 py-0.5 text-xs <%= severity_classes(incident.severity) %>">
-        <%= incident.severity %> · <%= incident.category %>
-      </span>
-    <% end %>
+<article id="<%= dom_id(incident) %>"
+         class="border-l-4 px-4 py-3 <%= severity_border(incident) %>">
+  <div class="flex items-baseline justify-between gap-3">
+    <h3 class="font-semibold"><%= incident.machine.name %></h3>
+    <time class="text-xs text-slate-500"><%= time_ago_in_words(incident.created_at) %> ago</time>
   </div>
-  <p class="mt-1 text-gray-700"><%= incident.description %></p>
+
+  <p class="mt-1 text-slate-800"><%= incident.description %></p>
+
   <% if incident.pending? %>
-    <p class="mt-2 animate-pulse text-sm text-gray-400">AI is analyzing…</p>
+    <p class="mt-3 animate-pulse text-sm text-slate-500">Analyzing report…</p>
   <% elsif incident.done? %>
-    <p class="mt-2 text-sm"><b>Summary:</b> <%= incident.ai_summary %></p>
-    <p class="text-sm"><b>Suggested action:</b> <%= incident.suggested_action %></p>
+    <div class="mt-3 space-y-1 border border-slate-200 bg-slate-50 p-3 text-sm">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 text-xs font-semibold <%= severity_badge(incident.severity) %>">
+          <%= incident.severity.capitalize %>
+        </span>
+        <span class="text-slate-600"><%= incident.category.capitalize %></span>
+      </div>
+      <p><span class="font-medium">Summary:</span> <%= incident.ai_summary %></p>
+      <p><span class="font-medium">Suggested action:</span> <%= incident.suggested_action %></p>
+    </div>
   <% else %>
-    <p class="mt-2 text-sm text-gray-400">AI triage unavailable.</p>
+    <p class="mt-3 text-sm text-slate-500">AI triage is unavailable. A person needs to review this report.</p>
   <% end %>
-</div>
+</article>

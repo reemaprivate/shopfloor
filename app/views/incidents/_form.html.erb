@@ -1,16 +1,29 @@
 <%= form_with model: incident, id: "incident_form",
-              class: "space-y-3 rounded-lg border bg-white p-4",
+              class: "space-y-3 border border-slate-300 bg-white p-4",
               data: { controller: "counter" } do |f| %>
-  <%= f.collection_select :machine_id, Machine.all, :id, :name, {}, class: "w-full rounded border p-2" %>
-  <%= f.text_area :description, rows: 3, placeholder: "Describe what happened…",
-                  class: "w-full rounded border p-2",
-                  data: { counter_target: "input", action: "input->counter#update" } %>
+  <div class="grid gap-3 sm:grid-cols-[14rem_1fr]">
+    <div>
+      <%= f.label :machine_id, "Machine", class: "mb-1 block text-sm font-medium" %>
+      <%= f.collection_select :machine_id, Machine.all, :id, :name, {},
+                              class: "w-full border border-slate-300 bg-white px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-800" %>
+    </div>
+    <div>
+      <%= f.label :description, "What happened?", class: "mb-1 block text-sm font-medium" %>
+      <%= f.text_area :description, rows: 3,
+                      placeholder: "Example: Hydraulic leak under the press, oil near the operator station",
+                      class: "w-full border border-slate-300 px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-800",
+                      data: { counter_target: "input", action: "input->counter#update" } %>
+    </div>
+  </div>
+
   <% incident.errors.full_messages.each do |m| %>
-    <p class="text-sm text-red-600"><%= m %></p>
+    <p class="text-sm font-medium text-red-700"><%= m %></p>
   <% end %>
+
   <div class="flex items-center justify-between">
-    <span class="text-sm text-gray-500" data-counter-target="count"></span>
-    <%= f.submit "Log incident", class: "rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-40",
+    <span class="text-sm text-slate-500" data-counter-target="count"></span>
+    <%= f.submit "Report incident",
+                 class: "bg-sky-900 px-4 py-2 font-medium text-white hover:bg-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-800 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40",
                  data: { counter_target: "submit" } %>
   </div>
 <% end %>

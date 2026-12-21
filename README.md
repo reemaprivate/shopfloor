@@ -148,6 +148,7 @@ Running the image requires a production database and secrets, for example `DATAB
 - Unit tests cover the AI response validation and fallbacks. There are no controller or system tests yet.
 - Broadcasts go to a single shared stream, so every viewer sees every incident.
 - AI severity is a suggestion and cannot be overridden in the interface yet.
+- Only run in development. Production queue and cable adapters are not configured yet.
 
 ## Next steps
 
