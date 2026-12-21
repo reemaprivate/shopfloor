@@ -1,0 +1,16 @@
+<%= form_with model: incident, id: "incident_form",
+              class: "space-y-3 rounded-lg border bg-white p-4",
+              data: { controller: "counter" } do |f| %>
+  <%= f.collection_select :machine_id, Machine.all, :id, :name, {}, class: "w-full rounded border p-2" %>
+  <%= f.text_area :description, rows: 3, placeholder: "Describe what happened…",
+                  class: "w-full rounded border p-2",
+                  data: { counter_target: "input", action: "input->counter#update" } %>
+  <% incident.errors.full_messages.each do |m| %>
+    <p class="text-sm text-red-600"><%= m %></p>
+  <% end %>
+  <div class="flex items-center justify-between">
+    <span class="text-sm text-gray-500" data-counter-target="count"></span>
+    <%= f.submit "Log incident", class: "rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-40",
+                 data: { counter_target: "submit" } %>
+  </div>
+<% end %>

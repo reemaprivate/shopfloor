@@ -1,0 +1,19 @@
+<div id="<%= dom_id(incident) %>" class="rounded-lg border bg-white p-4">
+  <div class="flex items-center justify-between">
+    <strong><%= incident.machine.name %></strong>
+    <% if incident.done? %>
+      <span class="rounded px-2 py-0.5 text-xs <%= severity_classes(incident.severity) %>">
+        <%= incident.severity %> · <%= incident.category %>
+      </span>
+    <% end %>
+  </div>
+  <p class="mt-1 text-gray-700"><%= incident.description %></p>
+  <% if incident.pending? %>
+    <p class="mt-2 animate-pulse text-sm text-gray-400">AI is analyzing…</p>
+  <% elsif incident.done? %>
+    <p class="mt-2 text-sm"><b>Summary:</b> <%= incident.ai_summary %></p>
+    <p class="text-sm"><b>Suggested action:</b> <%= incident.suggested_action %></p>
+  <% else %>
+    <p class="mt-2 text-sm text-gray-400">AI triage unavailable.</p>
+  <% end %>
+</div>

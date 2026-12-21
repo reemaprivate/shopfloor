@@ -1,0 +1,8 @@
+<%= turbo_stream_from "incidents" %>
+<div class="max-w-2xl mx-auto p-6">
+  <h1 class="text-2xl font-bold mb-4">ShopFloor Incident Log</h1>
+  <%= render "incidents/form", incident: Incident.new %>
+  <div id="incidents" class="mt-6 space-y-3">
+    <%= render @incidents %>
+  </div>
+</div>
