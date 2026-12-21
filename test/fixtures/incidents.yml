@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  machine: one
+  description: MyText
+  severity: MyString
+  category: MyString
+  ai_summary: MyText
+  suggested_action: MyText
+  ai_status: MyString
+
+two:
+  machine: two
+  description: MyText
+  severity: MyString
+  category: MyString
+  ai_summary: MyText
+  suggested_action: MyText
+  ai_status: MyString
